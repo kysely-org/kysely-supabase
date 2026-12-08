@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        supabase: [v1, v2, v3]
+        supabase: [v2, v3]
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
