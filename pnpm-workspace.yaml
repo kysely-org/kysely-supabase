@@ -1,3 +1,8 @@
+packages:
+  - tests/*
+
+autoInstallPeers: false # each tests/* package brings its own supabase CLI major.
+
 minimumReleaseAge: 1440 # install package versions that are at least 1 day old (in minutes).
 
 onlyBuiltDependencies:
