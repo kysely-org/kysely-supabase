@@ -1,8 +1,8 @@
 import type { ColumnType } from 'kysely'
 import { expectType } from 'tsd'
 import type { IsEqual } from 'type-fest'
-import type { Database as SupabaseDatabase } from '../../../schema.gen'
 import type { KyselifyDatabase } from '..'
+import type { Database as SupabaseDatabase } from '../schema.gen'
 
 // biome-ignore lint/correctness/noUnusedVariables: it's fine
 function testSingleSchemaDatabase() {
@@ -56,7 +56,7 @@ function testSingleSchemaDatabase() {
 	} & {
 		person_owners: {
 			id: ColumnType<
-				number,
+				number | null,
 				number | null | undefined,
 				number | null | undefined
 			>
@@ -76,7 +76,7 @@ function testSingleSchemaDatabase() {
 				string | null | undefined
 			>
 			gender: ColumnType<
-				string,
+				string | null,
 				string | null | undefined,
 				string | null | undefined
 			>
@@ -86,19 +86,19 @@ function testSingleSchemaDatabase() {
 				string | null | undefined
 			>
 			children: ColumnType<
-				number,
+				number | null,
 				number | null | undefined,
 				number | null | undefined
 			>
 		}
 		person_owners_and_num_of_pets: {
-			id: ColumnType<number, never, never>
+			id: ColumnType<number | null, never, never>
 			first_name: ColumnType<string | null, never, never>
 			middle_name: ColumnType<string | null, never, never>
 			last_name: ColumnType<string | null, never, never>
-			gender: ColumnType<string, never, never>
+			gender: ColumnType<string | null, never, never>
 			marital_status: ColumnType<string | null, never, never>
-			children: ColumnType<number, never, never>
+			children: ColumnType<number | null, never, never>
 			num_of_pets: ColumnType<number | null, never, never>
 		}
 	}
@@ -189,7 +189,7 @@ function testMultiSchemaDatabase() {
 	} & {
 		person_owners: {
 			id: ColumnType<
-				number,
+				number | null,
 				number | null | undefined,
 				number | null | undefined
 			>
@@ -209,7 +209,7 @@ function testMultiSchemaDatabase() {
 				string | null | undefined
 			>
 			gender: ColumnType<
-				string,
+				string | null,
 				string | null | undefined,
 				string | null | undefined
 			>
@@ -219,19 +219,19 @@ function testMultiSchemaDatabase() {
 				string | null | undefined
 			>
 			children: ColumnType<
-				number,
+				number | null,
 				number | null | undefined,
 				number | null | undefined
 			>
 		}
 		person_owners_and_num_of_pets: {
-			id: ColumnType<number, never, never>
+			id: ColumnType<number | null, never, never>
 			first_name: ColumnType<string | null, never, never>
 			middle_name: ColumnType<string | null, never, never>
 			last_name: ColumnType<string | null, never, never>
-			gender: ColumnType<string, never, never>
+			gender: ColumnType<string | null, never, never>
 			marital_status: ColumnType<string | null, never, never>
-			children: ColumnType<number, never, never>
+			children: ColumnType<number | null, never, never>
 			num_of_pets: ColumnType<number | null, never, never>
 		}
 	} & {
@@ -282,7 +282,7 @@ function testMultiSchemaDatabase() {
 		}
 		'public.person_owners': {
 			id: ColumnType<
-				number,
+				number | null,
 				number | null | undefined,
 				number | null | undefined
 			>
@@ -302,7 +302,7 @@ function testMultiSchemaDatabase() {
 				string | null | undefined
 			>
 			gender: ColumnType<
-				string,
+				string | null,
 				string | null | undefined,
 				string | null | undefined
 			>
@@ -312,19 +312,19 @@ function testMultiSchemaDatabase() {
 				string | null | undefined
 			>
 			children: ColumnType<
-				number,
+				number | null,
 				number | null | undefined,
 				number | null | undefined
 			>
 		}
 		'public.person_owners_and_num_of_pets': {
-			id: ColumnType<number, never, never>
+			id: ColumnType<number | null, never, never>
 			first_name: ColumnType<string | null, never, never>
 			middle_name: ColumnType<string | null, never, never>
 			last_name: ColumnType<string | null, never, never>
-			gender: ColumnType<string, never, never>
+			gender: ColumnType<string | null, never, never>
 			marital_status: ColumnType<string | null, never, never>
-			children: ColumnType<number, never, never>
+			children: ColumnType<number | null, never, never>
 			num_of_pets: ColumnType<number | null, never, never>
 		}
 		'my_schema.toy': {
