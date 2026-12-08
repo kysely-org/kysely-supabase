@@ -6,13 +6,20 @@ on:
     tags:
       - "v*"
 
-permissions:
-  contents: read
-  id-token: write # Required for OIDC
+permissions: {}
 
 jobs:
   npm:
+    concurrency:
+      cancel-in-progress: false
+      group: ${{ github.workflow }}-npm
+
     environment: release
+    if: github.repository == 'kysely-org/kysely-supabase'
+    name: publish to npm
+    permissions:
+      contents: read
+      id-token: write # Required for OIDC
     runs-on: ubuntu-latest
 
     steps:
@@ -22,6 +29,40 @@ jobs:
           egress-policy: audit
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Need full history to check branch ancestry
+          persist-credentials: false
+
+      - name: verify tag format and branch
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          # Validate ref_name format before using it
+          if [[ ! "$REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(beta|rc)\.[0-9]+)?$ ]]; then
+            echo "Error: tag does not follow semver!"
+            exit 1
+          fi
+
+          TAG="$REF_NAME"
+
+          # Route stable tags to main/latest, prerelease (beta/rc) tags to next/next
+          if [[ "$TAG" =~ -(beta|rc)\.[0-9]+$ ]]; then
+            BRANCH=next
+            DIST_TAG=next
+          else
+            BRANCH=main
+            DIST_TAG=latest
+          fi
+
+          # Check if tag points to a commit that exists on the expected branch
+          TAG_COMMIT=$(git rev-list -n 1 "$TAG")
+          if ! git merge-base --is-ancestor "$TAG_COMMIT" "origin/$BRANCH"; then
+            echo "Error: tag is not based on $BRANCH branch"
+            exit 1
+          fi
+
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "DIST_TAG=$DIST_TAG" >> "$GITHUB_ENV"
 
       - name: Install pnpm and Node.js
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
@@ -29,6 +70,26 @@ jobs:
           cache: false # cache can be poisoned by malicious actors.
           install: false
           runtime: node@lts
+
+      - name: verify package version
+        run: |
+          # TAG was validated and set in the previous step via $GITHUB_ENV
+          VERSION="${TAG#v}"
+
+          # Get version from package.json safely (parse as JSON, don't execute)
+          PACKAGE_VERSION=$(node -p "JSON.parse(require('node:fs').readFileSync('./package.json', 'utf8')).version")
+
+          # Validate version format: must be MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-beta.N/-rc.N
+          if [[ ! "$PACKAGE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(beta|rc)\.[0-9]+)?$ ]]; then
+            echo "Error: package.json version does not follow semver!"
+            exit 1
+          fi
+
+          # Verify versions match
+          if [[ "$VERSION" != "$PACKAGE_VERSION" ]]; then
+            echo "Error: tag and package.json version don't match!"
+            exit 1
+          fi
 
       - name: Install dependencies
         # pnpm/setup restores its lockfile verification log even with `cache: false`.
@@ -38,4 +99,4 @@ jobs:
           pnpm i --frozen-lockfile --prefer-offline
 
       - name: Publish
-        run: pnpm publish --no-git-checks # the workflow runs in a detached head state, so git checks fail
+        run: pnpm stage publish --no-git-checks --tag "$DIST_TAG" # the workflow runs in a detached head state, so git checks fail
