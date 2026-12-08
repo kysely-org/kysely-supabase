@@ -1,10 +1,36 @@
 packages:
   - tests/*
 
-autoInstallPeers: false # each tests/* package brings its own supabase CLI major.
+# each tests/* package brings its own supabase CLI major.
+autoInstallPeers: false
 
-minimumReleaseAge: 1440 # install package versions that are at least 1 day old (in minutes).
+# Deduplicate peer dependencies.
+# see: https://github.com/pnpm/pnpm/issues/11070
+dedupePeers: true
 
-onlyBuiltDependencies:
-  - esbuild
-  - supabase
+# Deny package installs that don't match the supported Node.js version/s.
+# https://pnpm.io/settings#enginestrict
+engineStrict: true
+
+# avoid having to use `-w` when installing packages at project root.
+# https://pnpm.io/settings#ignoreworkspacerootcheck
+ignoreWorkspaceRootCheck: true
+
+# fail and don't fallback to "too new" version of packages when none of their other
+# versions match `minimumReleaseAge` range (default is 1 day).
+# https://pnpm.io/settings#minimumreleaseagestrict
+minimumReleaseAgeStrict: true
+
+# how versions get prefixed in `package.json`.
+# https://pnpm.io/settings#saveprefix
+savePrefix: ""
+
+# Fail if a package's trust level has decreased compared to previous releases.
+# https://pnpm.io/settings#trustpolicy
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - semver@5.7.2 # tsd@0.33.0 (tests/*) - https://socket.dev/npm/package/semver/overview/5.7.2
+
+# Prompt before running custom scripts if `node_modules` is out of date.
+# https://pnpm.io/settings#verifydepsbeforerun
+verifyDepsBeforeRun: prompt
