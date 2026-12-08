@@ -39,7 +39,9 @@
     "check:types": "tsc --noEmit",
     "lint": "biome check",
     "prepublishOnly": "biome check && pnpm build && pnpm check:exports",
-    "test": "pnpm build && pnpm -r --workspace-concurrency=1 test"
+    "script:align-versions": "node scripts/align-versions.mts",
+    "test": "pnpm build && pnpm -r --workspace-concurrency=1 test",
+    "version": "pnpm script:align-versions && git add README.md"
   },
   "peerDependencies": {
     "kysely": ">= 0.24.0 < 1",
