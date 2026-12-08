@@ -52,7 +52,7 @@
     "@biomejs/biome": "^2.5.3",
     "@tsconfig/node24": "^24.0.4",
     "@types/node": "^26.1.1",
-    "kysely": "^0.29.3",
+    "kysely": "^0.29.9",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3"
   },

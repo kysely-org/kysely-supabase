@@ -21,8 +21,8 @@ importers:
         specifier: ^26.1.1
         version: 26.1.1
       kysely:
-        specifier: ^0.29.3
-        version: 0.29.3
+        specifier: ^0.29.9
+        version: 0.29.9
       tsup:
         specifier: ^8.5.1
         version: 8.5.1(typescript@5.9.3)
@@ -33,8 +33,8 @@ importers:
   tests/v2:
     devDependencies:
       kysely:
-        specifier: ^0.29.3
-        version: 0.29.3
+        specifier: ^0.29.9
+        version: 0.29.9
       kysely-supabase:
         specifier: workspace:*
         version: link:../..
@@ -51,8 +51,8 @@ importers:
   tests/v3:
     devDependencies:
       kysely:
-        specifier: ^0.29.3
-        version: 0.29.3
+        specifier: ^0.29.9
+        version: 0.29.9
       kysely-supabase:
         specifier: workspace:*
         version: link:../..
@@ -955,8 +955,8 @@ packages:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
 
-  kysely@0.29.3:
-    resolution: {integrity: sha512-VHtBdW6XB/pgoTSqraM3UAa2rYoYdNXqnNPpX+8XXP+cwYbVEFuAp3HyPt1vpNfU9l7Y2kpUrA9QDPsy8uUqOQ==}
+  kysely@0.29.9:
+    resolution: {integrity: sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==}
     engines: {node: '>=22.0.0'}
 
   lilconfig@3.1.3:
@@ -2109,7 +2109,7 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  kysely@0.29.3: {}
+  kysely@0.29.9: {}
 
   lilconfig@3.1.3: {}
 
