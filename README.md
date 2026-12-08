@@ -1,6 +1,7 @@
 ![Kysely and Supabase mascots floating in the AI bubble created by a wonky open-source stack taped to PostgreSQL](./assets/banner.jpg)
 
 [![NPM Version](https://img.shields.io/npm/v/kysely-supabase?style=flat&label=latest)](https://github.com/kysely-org/kysely-supabase/releases/latest)
+[![Socket Badge](https://badge.socket.dev/npm/package/kysely-supabase/0.2.1)](https://socket.dev/npm/package/kysely-supabase/overview/0.2.1)
 [![Tests](https://github.com/kysely-org/kysely-supabase/actions/workflows/tests.yml/badge.svg)](https://github.com/kysely-org/kysely-supabase)
 [![License](https://img.shields.io/github/license/kysely-org/kysely-supabase?style=flat)](https://github.com/kysely-org/kysely-supabase/blob/main/LICENSE)
 [![Issues](https://img.shields.io/github/issues-closed/kysely-org/kysely-supabase?logo=github)](https://github.com/kysely-org/kysely-supabase/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc)
@@ -9,7 +10,6 @@
 [![Downloads](https://img.shields.io/npm/dw/kysely-supabase?logo=npm)](https://www.npmjs.com/package/kysely-supabase)
 
 ###### Join the discussion ⠀⠀⠀⠀⠀⠀⠀
-
 [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=flat&logo=discord&logoColor=white)](https://discord.gg/xyBJ3GwvAm)
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?style=flat&logo=Bluesky&logoColor=white)](https://bsky.app/profile/kysely.dev)
 
