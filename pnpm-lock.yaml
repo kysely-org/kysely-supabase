@@ -48,8 +48,8 @@ importers:
         specifier: ^0.33.0
         version: 0.33.0
       type-fest:
-        specifier: ^5.8.0
-        version: 5.8.0
+        specifier: ^6.0.3
+        version: 6.0.3
 
   tests/v3:
     devDependencies:
@@ -66,8 +66,8 @@ importers:
         specifier: ^0.33.0
         version: 0.33.0
       type-fest:
-        specifier: ^5.8.0
-        version: 5.8.0
+        specifier: ^6.0.3
+        version: 6.0.3
 
 packages:
 
@@ -1142,9 +1142,9 @@ packages:
     resolution: {integrity: sha512-4dbzIzqvjtgiM5rw1k5rEHtBANKmdudhGyBEajN01fEyhaAIhsoKNy6y7+IN93IfpFtwY9iqi7kD+xwKhQsNJA==}
     engines: {node: '>=8'}
 
-  type-fest@5.8.0:
-    resolution: {integrity: sha512-YGYEVz3Fm5iy/AybuA0oyNFq7H4CgQNfRp/qfe8nurE1kuCeNm3/vfm9X4Mtl+qLyaKJUh5xrFZwogr41SMjYA==}
-    engines: {node: '>=20'}
+  type-fest@6.0.3:
+    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
+    engines: {node: '>=22'}
 
   typescript@5.6.1-rc:
     resolution: {integrity: sha512-E3b2+1zEFu84jB0YQi9BORDjz9+jGbwwy1Zi3G0LUNw7a7cePUrHMRNy8aPh53nXpkFGVHSxIZo5vKTfYaFiBQ==}
@@ -2032,7 +2032,7 @@ snapshots:
 
   type-fest@0.8.1: {}
 
-  type-fest@5.8.0:
+  type-fest@6.0.3:
     dependencies:
       tagged-tag: 1.0.0
 
