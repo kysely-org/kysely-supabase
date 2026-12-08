@@ -71,6 +71,47 @@ jobs:
           SUPABASE_CLI_MAJOR: ${{ matrix.supabase }}
         run: pnpm --filter "./tests/$SUPABASE_CLI_MAJOR" test
 
+  deno:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-deno-${{ matrix.deno-version }}-${{ github.event.pull_request.number || github.sha }}
+
+    name: Deno ${{ matrix.deno-version }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # https://endoflife.date/deno
+        deno-version: [2.9.x]
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install pnpm, node.js and dependencies
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          runtime: node@lts
+
+      - name: Use Deno ${{ matrix.deno-version }}
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: ${{ matrix.deno-version }}
+
+      - name: Build
+        run: pnpm build
+
+      - name: Lint for deno/jsr
+        run: pnpm lint:deno
+
   npm:
     concurrency:
       cancel-in-progress: ${{ github.ref_name != 'main' }}
@@ -111,3 +152,30 @@ jobs:
 
       - name: Publish (dry run)
         run: pnpm stage publish --no-git-checks --tag "$DIST_TAG" --dry-run # the workflow runs in a detached head state, so git checks fail
+
+  jsr:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-jsr-${{ github.event.pull_request.number || github.sha }}
+
+    name: JSR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install pnpm, node.js and dependencies
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          runtime: node@lts
+
+      - name: Dry-run jsr publish
+        run: pnpm jsr publish --allow-dirty --dry-run

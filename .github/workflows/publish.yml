@@ -100,3 +100,43 @@ jobs:
 
       - name: Publish
         run: pnpm stage publish --no-git-checks --tag "$DIST_TAG" # the workflow runs in a detached head state, so git checks fail
+
+  jsr:
+    concurrency:
+      cancel-in-progress: false
+      group: ${{ github.workflow }}-jsr
+
+    environment: release
+    needs: npm
+    name: publish to jsr
+    permissions:
+      contents: read
+      id-token: write # Required for OIDC
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: false # cache can be poisoned by malicious actors.
+          install: false
+          runtime: node@lts
+
+      - name: Install dependencies
+        # pnpm/setup restores its lockfile verification log even with `cache: false`.
+        # Discard it so the lockfile is verified against supply-chain policies from scratch.
+        run: |
+          rm -f "$(pnpm cache path)/lockfile-verified.jsonl"
+          pnpm i
+
+      - name: publish
+        run: pnpm exec jsr publish --allow-dirty
