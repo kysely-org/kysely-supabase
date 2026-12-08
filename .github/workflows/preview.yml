@@ -1,37 +1,67 @@
 name: preview
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "**/*"
+      - "!.github/workflows/*.yml"
+      - ".github/workflows/preview.yml"
+      - "!.github/dependabot.yml"
+      - "!assets/**"
+      - "!supabase/**"
+      - "!tests/**"
+      - "!.node-version"
+      - "!.nvmrc"
+      - "!biome.*"
+      - "!*.md"
+      - "!deno.*"
+      - "!docker-compose.yml"
+      - "!jsr.*"
+      - "!vitest.*"
+      - "!tsconfig.*"
+      - "!LICENSE"
+      - "!zizmor.yml"
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   release:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+
     name: Release preview build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: false # cache can be poisoned by malicious actors.
 
       - name: Use Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
-          cache: "pnpm"
+          package-manager-cache: false # cache can be poisoned by malicious actors.
+          registry-url: https://registry.npmjs.org/
 
       - name: Install dependencies
-        run: pnpm i
+        run: pnpm install
 
       - name: Build
         run: pnpm build
 
       - name: Release preview version
-        run: pnpx pkg-pr-new publish
+        run: pnpm dlx pkg-pr-new@0.0.88 publish

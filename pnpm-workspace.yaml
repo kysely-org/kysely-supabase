@@ -34,3 +34,6 @@ trustPolicyExclude:
 # Prompt before running custom scripts if `node_modules` is out of date.
 # https://pnpm.io/settings#verifydepsbeforerun
 verifyDepsBeforeRun: prompt
+
+overrides:
+  micromatch>picomatch: 2.3.2 # tsd@0.33.0 (tests/*) - https://github.com/advisories/GHSA-c2c7-rcm5-vvqj

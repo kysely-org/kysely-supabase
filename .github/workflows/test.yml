@@ -1,0 +1,119 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*"
+      - "!.github/workflows/*.yml"
+      - ".github/workflows/test.yml"
+      - "!.github/dependabot.yml"
+      - "!assets/**"
+      - "!.node-version"
+      - "!.nvmrc"
+      - "!*.md"
+      - "!LICENSE"
+      - "!zizmor.yml"
+  pull_request:
+    paths:
+      - "**/*"
+      - "!.github/workflows/*.yml"
+      - ".github/workflows/test.yml"
+      - "!.github/dependabot.yml"
+      - "!assets/**"
+      - "!.node-version"
+      - "!.nvmrc"
+      - "!*.md"
+      - "!LICENSE"
+      - "!zizmor.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  node:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-node-${{ matrix.node-version }}-supabase-${{ matrix.supabase }}-${{ github.event.pull_request.number || github.sha }}
+
+    name: Node.js ${{ matrix.node-version }}, supabase CLI ${{ matrix.supabase }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # https://endoflife.date/nodejs
+        node-version: [22.x, 24.x, 26.x]
+        # one tests/* package per supabase CLI major.
+        supabase: [v2, v3]
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm --filter ./tests/${{ matrix.supabase }} test
+
+  npm:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-npm-${{ github.event.pull_request.number || github.sha }}
+
+    name: npm
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+
+    env:
+      DIST_TAG: latest
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Need full history to check branch ancestry
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: false # cache can be poisoned by malicious actors.
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          package-manager-cache: false # cache can be poisoned by malicious actors.
+          registry-url: https://registry.npmjs.org/
+
+      - name: Install dependencies
+        run: pnpm i --frozen-lockfile --prefer-offline
+
+      - name: Publish (dry run)
+        run: pnpm stage publish --no-git-checks --tag "$DIST_TAG" --dry-run # the workflow runs in a detached head state, so git checks fail

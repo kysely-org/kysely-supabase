@@ -6,23 +6,30 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    versioning-strategy: increase
-    directories:
-      - /
-    schedule:
-      interval: daily
     cooldown:
       default-days: 1
+    directory: /
     ignore:
       # each tests/* package pins its own supabase CLI major.
       - dependency-name: supabase
         update-types: [version-update:semver-major]
+    rebase-strategy: disabled
+    versioning-strategy: increase
     reviewers:
       - igalklebanov
-
-  - package-ecosystem: github-actions
-    directory: /
     schedule:
       interval: daily
+
+  - package-ecosystem: github-actions
+    cooldown:
+      default-days: 1
+    directory: /
+    groups:
+      codeql-action:
+        patterns:
+          - github/codeql-action*
+    rebase-strategy: disabled
     reviewers:
       - igalklebanov
+    schedule:
+      interval: daily
