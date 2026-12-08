@@ -2,28 +2,25 @@
   "name": "kysely-supabase",
   "version": "0.2.1",
   "description": "Kysely type translators for Supabase",
-  "repository": "https://github.com/kysely-org/kysely-supabase.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kysely-org/kysely-supabase.git"
+  },
   "homepage": "https://github.com/kysely-org/kysely-supabase",
   "author": "Igal Klebanov <igalklebanov@gmail.com> (https://github.com/igalklebanov)",
   "license": "MIT",
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
+  "type": "module",
+  "types": "./dist/index.d.mts",
   "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.mts",
-        "default": "./dist/index.mjs"
-      },
-      "require": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      }
-    }
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
   ],
+  "engines": {
+    "node": ">=22"
+  },
   "keywords": [
     "kysely",
     "supabase",
@@ -34,11 +31,10 @@
   ],
   "scripts": {
     "biome": "biome",
-    "build": "tsup",
-    "check:exports": "attw --pack .",
+    "build": "tsdown",
     "check:types": "tsc --noEmit",
     "lint": "biome check",
-    "prepublishOnly": "biome check && pnpm build && pnpm check:exports",
+    "prepublishOnly": "biome check && pnpm build",
     "script:align-versions": "node scripts/align-versions.mts",
     "test": "pnpm build && pnpm -r --workspace-concurrency=1 test",
     "version": "pnpm script:align-versions && git add README.md"
@@ -48,12 +44,13 @@
     "supabase": ">= 2.0.0 < 4"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/core": "^0.18.5",
     "@biomejs/biome": "^2.6.10",
     "@tsconfig/node24": "^24.0.4",
     "@types/node": "^26.1.1",
     "kysely": "^0.29.9",
-    "tsup": "^8.5.1",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.8",
     "typescript": "^5.9.3"
   },
   "sideEffects": false,

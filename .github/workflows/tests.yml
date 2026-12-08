@@ -75,6 +75,3 @@ jobs:
 
       - name: Lint
         run: pnpm lint
-
-      - name: Check exports
-        run: pnpm check:exports
