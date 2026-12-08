@@ -39,7 +39,7 @@
     "script:align-versions": "node scripts/align-versions.mts",
     "start": "tsdown --watch",
     "test": "pnpm build && pnpm -r --workspace-concurrency=1 test",
-    "version": "pnpm script:align-versions && git add README.md jsr.json"
+    "version": "pnpm script:align-versions && biome format --write && git add ."
   },
   "peerDependencies": {
     "kysely": ">= 0.24.0 < 1",
