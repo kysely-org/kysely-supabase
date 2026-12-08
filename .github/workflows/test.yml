@@ -1,0 +1,181 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*"
+      - "!.github/workflows/*.yml"
+      - ".github/workflows/test.yml"
+      - "!.github/dependabot.yml"
+      - "!assets/**"
+      - "!.node-version"
+      - "!.nvmrc"
+      - "!*.md"
+      - "!LICENSE"
+      - "!zizmor.yml"
+  pull_request:
+    paths:
+      - "**/*"
+      - "!.github/workflows/*.yml"
+      - ".github/workflows/test.yml"
+      - "!.github/dependabot.yml"
+      - "!assets/**"
+      - "!.node-version"
+      - "!.nvmrc"
+      - "!*.md"
+      - "!LICENSE"
+      - "!zizmor.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  node:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-node-${{ matrix.node-version }}-supabase-${{ matrix.supabase }}-${{ github.event.pull_request.number || github.sha }}
+
+    name: Node.js ${{ matrix.node-version }}, supabase CLI ${{ matrix.supabase }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # https://endoflife.date/nodejs
+        node-version: [22.x, 24.x, 26.x]
+        # one tests/* package per supabase CLI major.
+        supabase: [v2, v3]
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install pnpm, node.js ${{ matrix.node-version }} and dependencies
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          runtime: node@${{ matrix.node-version }}
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        env:
+          SUPABASE_CLI_MAJOR: ${{ matrix.supabase }}
+        run: pnpm --filter "./tests/$SUPABASE_CLI_MAJOR" test
+
+  deno:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-deno-${{ matrix.deno-version }}-${{ github.event.pull_request.number || github.sha }}
+
+    name: Deno ${{ matrix.deno-version }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # https://endoflife.date/deno
+        deno-version: [2.9.x]
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install pnpm, node.js and dependencies
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          runtime: node@lts
+
+      - name: Use Deno ${{ matrix.deno-version }}
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: ${{ matrix.deno-version }}
+
+      - name: Build
+        run: pnpm build
+
+      - name: Lint for deno/jsr
+        run: pnpm lint:deno
+
+  npm:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-npm-${{ github.event.pull_request.number || github.sha }}
+
+    name: npm
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+
+    env:
+      DIST_TAG: latest
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Need full history to check branch ancestry
+          persist-credentials: false
+
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: false # cache can be poisoned by malicious actors.
+          install: false
+          runtime: node@lts
+
+      - name: Install dependencies
+        # pnpm/setup restores its lockfile verification log even with `cache: false`.
+        # Discard it so the lockfile is verified against supply-chain policies from scratch.
+        run: |
+          rm -f "$(pnpm cache path)/lockfile-verified.jsonl"
+          pnpm i --frozen-lockfile --prefer-offline
+
+      - name: Publish (dry run)
+        run: pnpm stage publish --no-git-checks --tag "$DIST_TAG" --dry-run # the workflow runs in a detached head state, so git checks fail
+
+  jsr:
+    concurrency:
+      cancel-in-progress: ${{ github.ref_name != 'main' }}
+      group: ${{ github.workflow }}-jsr-${{ github.event.pull_request.number || github.sha }}
+
+    name: JSR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install pnpm, node.js and dependencies
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          runtime: node@lts
+
+      - name: Dry-run jsr publish
+        run: pnpm jsr publish --allow-dirty --dry-run
