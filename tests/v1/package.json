@@ -1,0 +1,16 @@
+{
+  "name": "tests-v1",
+  "private": true,
+  "types": "index.d.ts",
+  "scripts": {
+    "init:db": "supabase --workdir ../.. start && supabase --workdir ../.. db reset && supabase --workdir ../.. gen types typescript --local > schema.gen.ts && supabase --workdir ../.. stop --no-backup",
+    "test": "pnpm init:db && tsd"
+  },
+  "devDependencies": {
+    "kysely": "^0.29.3",
+    "kysely-supabase": "workspace:*",
+    "supabase": "^1.226.4",
+    "tsd": "^0.33.0",
+    "type-fest": "^5.8.0"
+  }
+}

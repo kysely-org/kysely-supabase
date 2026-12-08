@@ -13,6 +13,11 @@ jobs:
   unit:
     runs-on: ubuntu-latest
 
+    strategy:
+      fail-fast: false
+      matrix:
+        supabase: [v1, v2, v3]
+
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
@@ -33,11 +38,11 @@ jobs:
       - name: Install dependencies
         run: pnpm i
 
-      - name: Init database
-        run: pnpm init:db
+      - name: Build
+        run: pnpm build
 
       - name: Test
-        run: pnpm test
+        run: pnpm --filter ./tests/${{ matrix.supabase }} test
 
   misc:
     runs-on: ubuntu-latest
