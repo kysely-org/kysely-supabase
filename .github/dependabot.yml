@@ -13,6 +13,10 @@ updates:
       interval: daily
     cooldown:
       default-days: 1
+    ignore:
+      # each tests/* package pins its own supabase CLI major.
+      - dependency-name: supabase
+        update-types: [version-update:semver-major]
     reviewers:
       - igalklebanov
 
