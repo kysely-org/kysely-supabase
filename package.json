@@ -1,6 +1,6 @@
 {
   "name": "kysely-supabase",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Kysely type translators for Supabase",
   "repository": {
     "type": "git",
