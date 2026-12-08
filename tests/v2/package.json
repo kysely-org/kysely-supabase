@@ -7,10 +7,10 @@
     "test": "pnpm init:db && tsd"
   },
   "devDependencies": {
-    "kysely": "^0.29.9",
+    "kysely": "0.29.9",
     "kysely-supabase": "workspace:*",
-    "supabase": "^2.122.1",
-    "tsd": "^0.33.0",
-    "type-fest": "^5.8.0"
+    "supabase": "2.122.1",
+    "tsd": "0.33.0",
+    "type-fest": "5.8.0"
   }
 }
