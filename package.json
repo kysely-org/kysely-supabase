@@ -37,15 +37,15 @@
     "build": "tsup",
     "check:exports": "attw --pack .",
     "check:types": "tsc --noEmit",
-    "init:db": "supabase start && supabase db reset && supabase gen types typescript --local > schema.gen.ts",
     "lint": "biome check",
     "prepublishOnly": "biome check && pnpm build && pnpm check:exports",
-    "test": "pnpm build && pnpm test:typings",
-    "test:typings": "tsd tests/typings"
+    "script:align-versions": "node scripts/align-versions.mts",
+    "test": "pnpm build && pnpm -r --workspace-concurrency=1 test",
+    "version": "pnpm script:align-versions && git add README.md"
   },
   "peerDependencies": {
     "kysely": ">= 0.24.0 < 1",
-    "supabase": ">= 1.0.0 < 3"
+    "supabase": ">= 2.0.0 < 4"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.4",
@@ -53,10 +53,7 @@
     "@tsconfig/node24": "^24.0.4",
     "@types/node": "^26.1.1",
     "kysely": "^0.29.3",
-    "supabase": "^2.109.1",
-    "tsd": "^0.33.0",
     "tsup": "^8.5.1",
-    "type-fest": "^5.8.0",
     "typescript": "^5.9.3"
   },
   "sideEffects": false,
