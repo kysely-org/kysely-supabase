@@ -11,6 +11,6 @@
     "kysely-supabase": "workspace:*",
     "supabase": "3.5.0",
     "tsd": "0.33.0",
-    "type-fest": "5.8.0"
+    "type-fest": "6.0.3"
   }
 }
