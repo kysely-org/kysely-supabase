@@ -47,7 +47,7 @@
     "@arethetypeswrong/core": "^0.18.5",
     "@biomejs/biome": "^2.6.10",
     "@tsconfig/node24": "^24.0.6",
-    "@types/node": "^26.1.1",
+    "@types/node": "^26.6.11",
     "kysely": "^0.29.9",
     "publint": "^0.3.25",
     "tsdown": "^0.23.8",
