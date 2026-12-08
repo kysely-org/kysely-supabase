@@ -48,11 +48,11 @@
     "supabase": ">= 2.0.0 < 4"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.4",
+    "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "^2.6.10",
     "@tsconfig/node24": "^24.0.4",
     "@types/node": "^26.1.1",
-    "kysely": "^0.29.3",
+    "kysely": "^0.29.9",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3"
   },

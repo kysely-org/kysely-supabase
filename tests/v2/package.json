@@ -3,11 +3,11 @@
   "private": true,
   "types": "index.d.ts",
   "scripts": {
-    "init:db": "supabase --workdir ../.. start && supabase --workdir ../.. db reset && supabase --workdir ../.. gen types typescript --local > schema.gen.ts && supabase --workdir ../.. stop --no-backup",
+    "init:db": "supabase --workdir ../.. db start && supabase --workdir ../.. gen types typescript --local > schema.gen.ts && supabase --workdir ../.. stop --no-backup",
     "test": "pnpm init:db && tsd"
   },
   "devDependencies": {
-    "kysely": "^0.29.3",
+    "kysely": "^0.29.9",
     "kysely-supabase": "workspace:*",
     "supabase": "^2.122.1",
     "tsd": "^0.33.0",
