@@ -67,7 +67,9 @@ jobs:
         run: pnpm build
 
       - name: Test
-        run: pnpm --filter ./tests/${{ matrix.supabase }} test
+        env:
+          SUPABASE_CLI_MAJOR: ${{ matrix.supabase }}
+        run: pnpm --filter "./tests/$SUPABASE_CLI_MAJOR" test
 
   deno:
     concurrency:
