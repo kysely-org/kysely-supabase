@@ -34,11 +34,12 @@
     "build": "tsdown",
     "check:types": "tsc --noEmit",
     "lint": "biome check",
+    "lint:deno": "deno lint --config=\"deno.lint.json\" ./src",
     "prepublishOnly": "biome check && pnpm build",
     "script:align-versions": "node scripts/align-versions.mts",
     "start": "tsdown --watch",
     "test": "pnpm build && pnpm -r --workspace-concurrency=1 test",
-    "version": "pnpm script:align-versions && git add README.md"
+    "version": "pnpm script:align-versions && git add README.md jsr.json"
   },
   "peerDependencies": {
     "kysely": ">= 0.24.0 < 1",
@@ -49,6 +50,7 @@
     "@biomejs/biome": "2.6.10",
     "@tsconfig/node24": "24.0.4",
     "@types/node": "26.1.1",
+    "jsr": "0.14.3",
     "kysely": "0.29.9",
     "publint": "0.3.25",
     "tsdown": "0.23.8",

@@ -7,7 +7,9 @@
 [![Issues](https://img.shields.io/github/issues-closed/kysely-org/kysely-supabase?logo=github)](https://github.com/kysely-org/kysely-supabase/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc)
 [![Pull Requests](https://img.shields.io/github/issues-pr-closed/kysely-org/kysely-supabase?label=PRs&logo=github&style=flat)](https://github.com/kysely-org/kysely-supabase/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc)
 ![GitHub contributors](https://img.shields.io/github/contributors/kysely-org/kysely-supabase)
-[![Downloads](https://img.shields.io/npm/dw/kysely-supabase?logo=npm)](https://www.npmjs.com/package/kysely-supabase)
+[![NPM Downloads](https://img.shields.io/npm/dw/kysely-supabase?logo=npm)](https://www.npmjs.com/package/kysely-supabase)
+[![JSR Downloads](https://jsr.io/badges/@kysely/supabase/weekly-downloads)](https://jsr.io/@kysely/supabase)
+[![JSR Score](https://jsr.io/badges/@kysely/supabase/score)](https://jsr.io/@kysely/supabase)
 
 ###### Join the discussion ⠀⠀⠀⠀⠀⠀⠀
 
