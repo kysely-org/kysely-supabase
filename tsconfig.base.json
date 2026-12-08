@@ -4,6 +4,7 @@
 		// overrides
 		"module": "preserve",
 		"moduleResolution": "bundler",
+		"types": ["node"],
 
 		// custom
 		"allowJs": true,
