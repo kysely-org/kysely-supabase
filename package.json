@@ -49,7 +49,7 @@
     "@arethetypeswrong/core": "0.18.5",
     "@biomejs/biome": "2.6.10",
     "@tsconfig/node24": "24.0.6",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "jsr": "0.16.1",
     "kysely": "0.29.9",
     "publint": "0.3.25",
