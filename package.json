@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@tsconfig/node24": "24.0.6",
     "@types/node": "26.6.11",
     "jsr": "0.16.1",
