@@ -51,7 +51,7 @@
     "@tsconfig/node24": "24.0.6",
     "@types/node": "26.6.12",
     "jsr": "0.16.1",
-    "kysely": "0.29.9",
+    "kysely": "0.29.10",
     "publint": "0.3.25",
     "tsdown": "0.23.10",
     "typescript": "7.1.1-rc"
